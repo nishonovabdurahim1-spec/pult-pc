@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B0716"><link rel="manifest" href="/manifest.json">
+<title>Telefon pulti</title>
+<style>
+:root{--bg:#0B0716;--p:#161026;--ln:#2A2142;--a:#3DF5D0;--b:#FF4FD8;--c:#8B5CFF;--tx:#F1F3F5;--mu:#9A92B5;--m:ui-monospace,Menlo,Consolas,monospace;--cut:polygon(0 0,calc(100% - .875rem) 0,100% .875rem,100% 100%,.875rem 100%,0 calc(100% - .875rem))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:min(calc(100vh/28.125),calc(100vw/50));font-size:min(calc(100dvh/28.125),calc(100vw/50));background:#000}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.app{width:100vw;height:100vh;height:100dvh;margin:0;position:relative;background:var(--bg);overflow:hidden}
+.pager{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;height:100%;padding:.875rem 1.25rem 1.75rem;display:flex;flex-direction:column;gap:.625rem;min-height:0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.logo{font:800 1.375rem var(--m);letter-spacing:.25rem;color:var(--a)}
+.hb{display:flex;gap:.5rem}
+.chip{font:600 .75rem var(--m);background:var(--a);color:var(--bg);padding:.4rem .65rem;border:0;clip-path:var(--cut)}
+.chip.t{background:var(--ln);color:var(--tx)}
+.pn{background:var(--p);border-top:.1875rem solid var(--c1,var(--a));padding:.875rem;clip-path:var(--cut);min-height:0}
+.lb{font:600 .6875rem var(--m);letter-spacing:.125rem;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:.75rem}.row>*{flex:1;min-width:0}.fill{flex:1;min-height:0}
+.gp{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.g{width:6.5rem;height:6.5rem;border-radius:50%;margin-top:.6rem;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--gc) calc(var(--v,0)*1%),var(--ln) 0)}
+.g i{width:5rem;height:5rem;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;font:700 1.375rem var(--m);font-style:normal}
+.g small{font-size:.6875rem;color:var(--mu)}
+.big{font:800 2.125rem var(--m);margin:.3rem 0 .5rem}
+.bars{display:flex;align-items:flex-end;gap:.2rem;height:3rem}.bars b{flex:1;background:var(--a);opacity:.9;min-height:.15rem}
+.win{font-size:.9375rem;margin-top:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{flex:1;min-height:0;background:var(--p);border:0;border-bottom:.1875rem solid var(--k,var(--a));clip-path:var(--cut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;font:700 .9375rem system-ui}
+.key b{font:800 1.375rem var(--m);color:var(--k,var(--a))}
+.key:active,.key.on{background:var(--ln)}
+.pw{height:4.875rem;flex:1;background:var(--p);border:0;border-bottom:.1875rem solid var(--k);color:var(--k);clip-path:var(--cut);font:800 .8125rem var(--m);letter-spacing:.06rem}
+.sm{height:4rem}
+.fds{display:flex;gap:.5rem;height:100%}
+.fd{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;min-height:0}
+.tr{flex:1;width:2.875rem;min-height:4rem;background:var(--ln);border-radius:1.4375rem;position:relative;touch-action:none;overflow:hidden}
+.fl{position:absolute;bottom:0;left:0;right:0;background:var(--fc);height:50%}
+.fd .v{font:700 .875rem var(--m)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem;overflow:auto;max-height:100%;padding-bottom:.2rem}
+.tile{position:relative;height:4.25rem;background:var(--ln);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;font:700 .75rem system-ui;padding:.2rem}
+.tile span{font:800 .8125rem var(--m);color:var(--bg);background:var(--tc);padding:.12rem .4rem}
+.tile em{font-style:normal;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tile.add{background:none;border:.125rem dashed var(--a);color:var(--a)}
+.tile.add span{background:none;color:var(--a);font-size:1.5rem;padding:0;line-height:1}
+.tile .x{position:absolute;top:0;right:0;background:var(--b);color:var(--bg);font:800 .75rem var(--m);padding:.1rem .4rem}
+.dots{position:absolute;bottom:.5rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem;font:600 .75rem var(--m);color:var(--mu);align-items:center;pointer-events:none}
+.dots i{width:.5rem;height:.5rem;border-radius:.25rem;background:var(--ln);transition:.2s}.dots i.on{width:1.375rem;background:var(--a)}
+.ov{position:absolute;inset:0;background:var(--bg);z-index:10;padding:1.25rem 1.125rem;display:none;flex-direction:column;gap:.75rem;overflow:auto}.ov.show{display:flex}
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.tc{background:var(--p);border:.125rem solid transparent;padding:.6rem;text-align:left;display:flex;flex-direction:column;gap:.4rem}.tc.on{border-color:var(--a)}
+.pv{height:3.4rem;padding:.4rem;display:flex;align-items:center;gap:.4rem}
+.pv i{width:1.6rem;height:1.6rem;border-radius:50%;border:.2rem solid}.pv s{flex:1;height:.5rem;border-radius:.25rem}.pv u{width:1.6rem;height:.9rem;border-radius:.45rem}
+.tc b{font-size:.9rem}.sw{display:flex;gap:.3rem}.sw i{width:.9rem;height:.9rem;border-radius:50%}
+input{width:100%;background:var(--p);border:.0625rem solid var(--ln);color:var(--tx);font:500 1rem system-ui;padding:.75rem;border-radius:.3rem;user-select:text;-webkit-user-select:text}
+.li{background:var(--p);border:0;text-align:left;padding:.7rem;font-size:.9375rem;border-bottom:.0625rem solid var(--ln)}
+.go{background:var(--a);color:var(--bg);border:0;font:800 1rem var(--m);padding:.85rem;clip-path:var(--cut)}
+.toast{position:absolute;top:1rem;left:1rem;right:1rem;background:var(--a);color:var(--bg);font:700 .9375rem system-ui;padding:.75rem;z-index:20;text-align:center;opacity:0;transform:translateY(-1rem);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+h2{margin:0;font:800 1.25rem var(--m);letter-spacing:.2rem;color:var(--a)}
+.md{flex:1;background:var(--ln);border:0;color:var(--tx);padding:.85rem 0;font:800 .875rem var(--m);clip-path:var(--cut)}.md.on{background:var(--a);color:var(--bg)}
+.ln{font-size:.9rem;line-height:1.55;color:var(--mu)}.ln b{color:var(--tx)}
+.bd{display:flex;gap:.75rem;flex:1;min-height:0}.bd>*{flex:1;min-width:0}.bd>.kp{flex:2}.kp{display:flex;flex-direction:column;gap:.625rem;min-height:0}.kp>.row{flex:1;min-height:0}
+.pw{height:auto}.sm{height:auto}.row{min-height:0}
+.page{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+</style></head><body>
+<div class="app">
+<div class="pager" id="pager">
+
+<section class="page">
+ <div class="hd"><div class="logo">MONITOR</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
+ <div class="bd"><div class="pn gp" style="--c1:var(--a)"><div class="lb">CPU</div><div class="g" id="g-cpu" style="--gc:var(--a)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--c)"><div class="lb">GPU HARORATI</div><div class="g" id="g-gt" style="--gc:var(--c)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--a)"><div class="lb">GPU YUKLANISH</div><div class="g" id="g-gl" style="--gc:var(--a)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--b)"><div class="lb">RAM</div><div class="g" id="g-ram" style="--gc:var(--b)"><i>--</i></div></div></div>
+ <div class="bd" style="flex:.75">
+  <div class="pn" style="flex:1.3"><div class="lb"><span>O'YIN VAQTI</span><button class="chip t" id="reset">NOLLASH</button></div><div class="big" id="timer">00:00:00</div><div class="bars" id="bars"></div></div>
+  <div class="pn" style="--c1:var(--b)"><div class="lb">HOZIRGI OYNA</div><div class="win" id="win">—</div></div>
+ </div>
+</section>
+
+<section class="page">
+ <div class="hd"><div class="logo">PULT</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
+ <div class="bd">
+  <div class="kp">
+   <div class="row"><button class="key" data-key="screenshot"><b>◉</b>Skrinshot</button><button class="key" data-key="record" style="--k:var(--b)"><b>●</b>Yozish</button><button class="key" data-key="mic"><b>◖</b>Mikrofon</button></div>
+   <div class="row"><button class="key" data-key="prev" style="--k:var(--c)"><b>◂◂</b>Oldingi</button><button class="key" data-key="playpause" style="--k:var(--c)"><b>▮▮</b>Pauza</button><button class="key" data-key="next" style="--k:var(--c)"><b>▸▸</b>Keyingi</button></div>
+   <div class="row"><button class="key" data-key="clip"><b>✂</b>Klip</button><button class="key" data-key="alttab" style="--k:var(--b)"><b>⇄</b>Alt+Tab</button><button class="key" data-key="desktop"><b>⌂</b>Desktop</button></div>
+  </div>
+  <div class="pn" style="--c1:var(--c)"><div class="fds" id="faders"></div></div>
+ </div>
+</section>
+
+<section class="page">
+ <div class="hd"><div class="logo">BOSHQARUV</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
+ <div class="bd">
+  <div class="kp">
+   <div class="row"><button class="pw" data-pw="sleep" style="--k:var(--c)">UXLAT</button><button class="pw" data-pw="lock" style="--k:var(--a)">QULFLA</button><button class="pw" data-pw="restart" style="--k:var(--c)">QAYTA</button><button class="pw" data-pw="shutdown" style="--k:var(--b)">O'CHIR</button></div>
+   <div class="row"><button class="key sm" data-key="mute" style="--k:var(--b)"><b style="font-size:1rem">OVOZ</b>o'chir</button><button class="key sm" data-key="esc"><b style="font-size:1rem">ESC</b></button><button class="key sm" data-key="enter"><b style="font-size:1rem">ENTER</b></button><button class="key sm" data-key="space"><b style="font-size:1rem">SPACE</b></button></div>
+   <div class="pn" style="--c1:var(--b)"><div class="lb">SOG'LIQ</div><div style="font-size:.875rem;margin-top:.4rem" id="brk">Har 45 daqiqada eslatma beriladi</div></div>
+  </div>
+  <div class="pn" style="display:flex;flex-direction:column"><div class="lb"><span>ILOVALAR</span><button class="chip t" id="editBtn">TAHRIR</button></div><div class="apps" id="apps"></div></div>
+ </div>
+</section>
+</div>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+
+<div class="ov" id="setup"><div class="hd"><h2>ULANISH</h2><button class="chip t" onclick="closeOv('setup')">YOPISH</button></div>
+<div class="ln">1. Kompyuterda Pult dasturini oching, QR-kod chiqadi.<br>2. Pastdagi tugmani bosib, uni skanerlang.</div>
+<button class="go" id="scanBtn">QR-KODNI SKANERLASH</button><div class="ln" id="scanErr" style="color:var(--b)"></div>
+<div class="lb" style="margin-top:.5rem">YOKI QO'LDA</div><input id="mh" placeholder="Kompyuter manzili (masalan 192.168.1.5)"><input id="mk" placeholder="Kod"><button class="go" id="mgo">ULANISH</button></div>
+<div class="ov" id="conn"><div class="hd"><h2>ULANISH</h2><button class="chip" onclick="closeOv('conn')">YOPISH</button></div>
+<div class="pn"><div class="lb">KOMPYUTER</div><div id="cName" style="font:800 1.25rem var(--m);margin:.4rem 0">--</div><div class="ln" id="cLink">--</div></div>
+<div class="lb">ULANISH TURI</div>
+<div class="row"><button class="md" data-mode="auto">AVTO</button><button class="md" data-mode="wifi">WI-FI</button><button class="md" data-mode="usb">USB</button></div>
+<div class="ln"><b>AVTO:</b> USB kabel ulangan bo'lsa USB, bo'lmasa Wi-Fi ishlatiladi. Kabelni istalgan payt ulab-uzishingiz mumkin, qayta skanerlash shart emas.</div>
+<div class="pn" style="--c1:var(--c)"><div class="lb">USB HOLATI</div><div class="ln" id="cUsb" style="margin-top:.4rem">--</div><div class="ln" style="margin-top:.6rem">USB uchun bir marta: telefonda <b>Sozlamalar → Telefon haqida → Qurilish raqami</b>ni 7 marta bosing, so'ng <b>Dasturchi sozlamalari → USB debugging</b>ni yoqing. Kabelni ulab, telefondagi ruxsatni tasdiqlang.</div></div>
+<button class="go" id="rePair">QAYTA JUFTLASH (QR)</button></div>
+
+<div class="ov" id="theme"><div class="hd"><h2>RANGLAR</h2><button class="chip" onclick="closeOv('theme')">YOPISH</button></div><div class="th" id="thGrid"></div></div>
+
+<div class="ov" id="add"><div class="hd"><h2>ILOVA QO'SHISH</h2><button class="chip" onclick="closeOv('add')">YOPISH</button></div>
+ <input id="q" placeholder="Qidirish (kompyuterdagi dasturlar)">
+ <div id="inst" style="display:flex;flex-direction:column"></div>
+ <div class="lb" style="margin-top:.5rem">YOKI QO'LDA</div>
+ <input id="mn" placeholder="Nomi (masalan: Chrome)"><input id="mt" placeholder="Yo'li yoki havola (C:\...\app.exe yoki https://...)"><button class="go" id="mg">QO'SHISH</button></div>
+<div class="ov" id="scanView" style="padding:0;background:#000"><video id="scanVid" playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><div style="height:70%;aspect-ratio:1;border:.2rem solid var(--a);clip-path:var(--cut)"></div></div>
+<div class="hd" style="position:relative;padding:.9rem 1.25rem"><h2 style="text-shadow:0 0 .5rem #000">QR-KODNI KO'RSATING</h2><button class="chip" id="scanCancel">BEKOR</button></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script src="jsQR.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const vib=n=>navigator.vibrate&&navigator.vibrate(n||12);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2500)}
+function closeOv(id){$('#'+id).classList.remove('show')}
+/* ---- mavzular ---- */
+const mix=(x,y,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const a=p(x),b=p(y);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const THEMES=[
+{id:'aralash',n:'Neon + Tun',bg:'#0B0716',a:'#3DF5D0',b:'#FF4FD8',c:'#8B5CF6'},
+{id:'limon',n:'Neon limon',bg:'#0B0B0B',a:'#A6F51E',b:'#4D6B12'},
+{id:'okean',n:'Okean va qum',bg:'#06222B',a:'#2ED3C6',b:'#D9A877'},
+{id:'oy',n:'Oy kechasi',bg:'#0B0820',a:'#8B5CF6',b:'#38BDF8'},
+{id:'binafsha',n:'Neon binafsha',bg:'#0A0612',a:'#C026D3',b:'#7C3AED'},
+{id:'mis',n:'Mis va olov',bg:'#1A0F0A',a:'#F97316',b:'#4ADE80'},
+{id:'grafit',n:'Grafit va moviy',bg:'#0F1115',a:'#3B82F6',b:'#22C55E'}];
+function applyTheme(id){const t=THEMES.find(x=>x.id===id)||THEMES[0],r=document.documentElement.style,tx='#F1F3F5';
+ r.setProperty('--bg',t.bg);r.setProperty('--p',mix(t.bg,'#ffffff',.07));r.setProperty('--ln',mix(t.bg,'#ffffff',.16));
+ r.setProperty('--a',t.a);r.setProperty('--b',t.b);r.setProperty('--c',t.c||mix(t.a,t.b,.5));r.setProperty('--mu',mix(tx,t.bg,.45));
+ $('meta[name=theme-color]').content=t.bg;localStorage.theme=t.id;
+ $$('.tc').forEach(e=>e.classList.toggle('on',e.dataset.id===t.id))}
+function openTheme(){$('#theme').classList.add('show')}
+$('#thGrid').innerHTML='';THEMES.forEach(t=>{const c=t.c||mix(t.a,t.b,.5),b=document.createElement('button');b.className='tc';b.dataset.id=t.id;
+ b.innerHTML=`<div class="pv" style="background:${t.bg}"><i style="border-color:${t.a}"></i><s style="background:${t.b}"></s><u style="background:${t.a}"></u></div><b></b><div class="sw"><i style="background:${t.bg};border:1px solid #666"></i><i style="background:${t.a}"></i><i style="background:${t.b}"></i></div>`;
+ b.querySelector('b').textContent=t.n;b.onclick=()=>{vib();applyTheme(t.id)};$('#thGrid').appendChild(b)});
+applyTheme(localStorage.theme||'aralash');
+/* ---- ulanish (Wi-Fi / USB) ---- */
+const SAVE=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),LOAD=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const IS_APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+let PAIR=LOAD('pair',null),MODE=LOAD('mode','auto'),BASE=null,LINK='',connecting=null,INFO=null,started=false,tick=0;
+if(!IS_APP){BASE='';LINK='web';PAIR=PAIR||{token:'',hosts:[],port:+location.port||8765}}
+const lbl=()=>LINK==='usb'?'USB':LINK==='wifi'?'WI-FI':'PC';
+async function hello(base,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||1200);try{const r=await fetch(base+'/api/hello',{signal:c.signal});const j=await r.json();return j.app==='pult'&&j.id===PAIR.id}catch(e){return false}finally{clearTimeout(t)}}
+function cands(){const p=PAIR,u={link:'usb',base:'http://127.0.0.1:'+p.port},w=(p.hosts||[]).map(x=>({link:'wifi',base:'http://'+x+':'+p.port}));return MODE==='usb'?[u]:MODE==='wifi'?w:[u,...w]}
+async function rediscover(){const subs=[...new Set((PAIR.hosts||[]).map(x=>x.split('.').slice(0,3).join('.')))];
+ for(const s of subs){const list=Array.from({length:254},(_,i)=>s+'.'+(i+1));let f=null;
+  for(let i=0;i<list.length&&!f;i+=50){const r=await Promise.all(list.slice(i,i+50).map(async x=>(await hello('http://'+x+':'+PAIR.port,700))?x:null));f=r.find(Boolean)||null}
+  if(f){PAIR.hosts=[f,...PAIR.hosts.filter(x=>x!==f)];SAVE('pair',PAIR);return{link:'wifi',base:'http://'+f+':'+PAIR.port}}}return null}
+async function connect(){if(connecting)return connecting;
+ connecting=(async()=>{const cs=cands(),r=await Promise.all(cs.map(c=>hello(c.base))),k=r.findIndex(Boolean);let c=k>=0?cs[k]:null;if(!c&&MODE!=='usb')c=await rediscover();BASE=c?c.base:null;LINK=c?c.link:'';return !!c})();
+ try{return await connecting}finally{connecting=null}}
+async function api(path,method='GET',body,retry){
+ if(BASE===null&&!(await connect()))throw new Error('offline');
+ let r;try{r=await fetch(BASE+path,{method,headers:{'Content-Type':'application/json','X-Token':PAIR.token},body:body?JSON.stringify(body):undefined})}catch(e){if(LINK!=='web')BASE=null;throw e}
+ if(r.status===401){if(IS_APP){openSetup();throw new Error('auth')}const t=prompt('Kompyuterdagi kodni kiriting');if(t&&!retry){PAIR.token=t.trim();SAVE('pair',PAIR);return api(path,method,body,1)}throw new Error('auth')}
+ return r.json()}
+async function preferUsb(){if(IS_APP&&MODE==='auto'&&LINK==='wifi'&&await hello('http://127.0.0.1:'+PAIR.port,600)){BASE='http://127.0.0.1:'+PAIR.port;LINK='usb'}}
+function housekeeping(){tick++;if(tick%5===0){preferUsb();api('/api/info').then(i=>{INFO=i;updateConn()}).catch(()=>{})}}
+const USBT={ok:'USB ulangan va tayyor',unauthorized:"Telefonda USB debugging ruxsatini tasdiqlang",nodevice:"Kabel ulanmagan yoki USB debugging yoqilmagan",noadb:"Kompyuterda ADB topilmadi (platform-tools papkasi kerak)",error:'ADB xatosi'};
+function updateConn(){$$('.md').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));$('#cName').textContent=(PAIR&&PAIR.name)||'—';
+ $('#cLink').textContent=BASE===null?'Hozir: ulanmagan':'Hozir: '+(LINK==='usb'?'USB kabel orqali':LINK==='wifi'?'Wi-Fi orqali':'brauzer orqali');
+ $('#cUsb').textContent=INFO?(USBT[INFO.usb]||INFO.usb):'—'}
+function openConn(){updateConn();$('#conn').classList.add('show')}
+function openSetup(){$('#setup').classList.add('show')}
+$$('.md').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;SAVE('mode',MODE);if(IS_APP)BASE=null;updateConn()});
+$$('.ping').forEach(e=>{e.onclick=openConn;e.style.cursor='pointer'});
+$('#rePair').onclick=()=>{closeOv('conn');openSetup()};
+async function pairFrom(txt){let d;try{d=JSON.parse(txt)}catch(e){return toast("Bu Pult QR-kodi emas")}
+ if(d.v!==1||!d.token||!d.id)return toast("Bu Pult QR-kodi emas");
+ PAIR={id:d.id,name:d.name,token:d.token,port:d.port||8765,hosts:d.hosts||[]};SAVE('pair',PAIR);BASE=null;closeOv('setup');toast('Ulandi: '+PAIR.name);start()}
+let scanStream=null,scanOn=false;
+function stopScan(){scanOn=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('#scanVid').srcObject=null;closeOv('scanView')}
+$('#scanCancel').onclick=stopScan;
+$('#scanBtn').onclick=async()=>{const er=$('#scanErr');er.textContent='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){er.textContent="Kamera mavjud emas. Qo'lda ulaning (pastda).";return}
+ try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
+ catch(e){er.textContent='Kamera ochilmadi ('+(e.name||e)+"). Telefon sozlamalari > Ilovalar > Pult > Ruxsatlar > Kamera ni yoqing, yoki pastdan qo'lda ulaning.";return}
+ const v=$('#scanVid');v.srcObject=scanStream;try{await v.play()}catch(e){}
+ $('#scanView').classList.add('show');scanOn=true;
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const loop=()=>{if(!scanOn)return;
+  if(v.readyState>=2&&v.videoWidth){const k=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*k);cv.height=Math.round(v.videoHeight*k);
+   cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height),c=jsQR(im.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});
+   if(c&&c.data){stopScan();pairFrom(c.data);return}}
+  setTimeout(loop,120)};loop()};
+$('#mgo').onclick=async()=>{const x=$('#mh').value.trim(),k=$('#mk').value.trim();if(!x||!k)return toast('Manzil va kodni yozing');
+ try{const r=await fetch('http://'+x+':8765/api/hello'),j=await r.json();pairFrom(JSON.stringify({v:1,id:j.id,name:j.name,token:k,port:8765,hosts:[x]}))}catch(e){toast('Kompyuter topilmadi')}};
+/* ---- sahifalar ---- */
+const pager=$('#pager');pager.onscroll=()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);$$('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+/* ---- monitor ---- */
+function setG(id,v,u){const g=$('#'+id);g.style.setProperty('--v',v==null?0:v);g.firstChild.innerHTML=v==null?'--':`${v}<small>${u}</small>`}
+const hist=Array(16).fill(0);
+async function poll(){const t=performance.now();
+ try{const s=await api('/api/status');housekeeping();const ms=Math.round(performance.now()-t);$$('.ping').forEach(e=>e.textContent=lbl()+' · '+ms+'ms');
+  setG('g-cpu',s.cpu,'%');setG('g-gt',s.gpu_temp,'°C');setG('g-gl',s.gpu_load,'%');setG('g-ram',s.ram,'%');
+  $('#win').textContent=s.window||'—';hist.push(s.cpu);hist.shift();$('#bars').innerHTML=hist.map(h=>`<b style="height:${Math.max(4,h)}%"></b>`).join('')}
+ catch(e){$$('.ping').forEach(x=>x.textContent='OFFLINE')}
+ setTimeout(poll,1500)}
+/* ---- taymer va dam olish ---- */
+if(!localStorage.start)localStorage.start=Date.now();
+$('#reset').onclick=()=>{localStorage.start=Date.now();localStorage.brk=0;toast('Taymer nolga tushirildi')};
+setInterval(()=>{const d=Date.now()-localStorage.start,s=Math.floor(d/1000),f=n=>String(n).padStart(2,'0');
+ $('#timer').textContent=f(Math.floor(s/3600))+':'+f(Math.floor(s/60)%60)+':'+f(s%60);
+ const k=Math.floor(d/2700000);if(k>(+localStorage.brk||0)){localStorage.brk=k;vib([200,100,200]);toast("45 daqiqa o'tdi: suv iching, dam oling")}},1000);
+/* ---- tugmalar ---- */
+$$('[data-key]').forEach(b=>b.onclick=async()=>{vib();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150);try{await api('/api/key','POST',{id:b.dataset.key})}catch(e){}});
+$$('[data-pw]').forEach(b=>{const l=b.textContent;let armed=0;b.onclick=async()=>{vib();if(!armed){armed=1;b.textContent='TASDIQLA?';setTimeout(()=>{armed=0;b.textContent=l},3000)}else{armed=0;b.textContent=l;try{await api('/api/power','POST',{action:b.dataset.pw});toast('Buyruq yuborildi')}catch(e){}}}});
+/* ---- ovoz sliderlari ---- */
+const FD=[{t:'master',n:'UMUMIY',c:'--a'},{t:'discord',n:'DISCORD',c:'--b'},{t:'music',n:'MUSIQA',c:'--c'}];
+FD.forEach(f=>{const d=document.createElement('div');d.className='fd';d.innerHTML=`<div class="tr" style="--fc:var(${f.c})"><div class="fl"></div></div><div class="v">--</div><div class="lb">${f.n}</div>`;$('#faders').appendChild(d);
+ const tr=d.querySelector('.tr'),fl=d.querySelector('.fl'),val=d.querySelector('.v');let last=0,tm;
+ f.set=v=>{fl.style.height=v*100+'%';val.textContent=Math.round(v*100)};
+ const mv=e=>{const r=tr.getBoundingClientRect();const v=Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height));f.set(v);
+  const go=()=>{last=Date.now();api('/api/volume','POST',{target:f.t,level:v}).catch(()=>{})};clearTimeout(tm);Date.now()-last>80?go():tm=setTimeout(go,80)};
+ tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);mv(e)};tr.onpointermove=e=>{if(tr.hasPointerCapture(e.pointerId))mv(e)}});
+async function loadVol(){try{const v=await api('/api/volume');FD.forEach(f=>{if(v[f.t]!=null)f.set(v[f.t])})}catch(e){}}
+/* ---- ilovalar ---- */
+let apps=[],edit=false;const TC=['--a','--b','--c'];
+$('#editBtn').onclick=()=>{edit=!edit;$('#editBtn').textContent=edit?'TAYYOR':'TAHRIR';renderApps()};
+function renderApps(){const box=$('#apps');box.innerHTML='';
+ apps.forEach((a,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--tc',`var(${TC[i%3]})`);
+  const s=document.createElement('span');s.textContent=a.name.slice(0,2).toUpperCase();const e=document.createElement('em');e.textContent=a.name;b.append(s,e);
+  if(edit){const x=document.createElement('div');x.className='x';x.textContent='✕';b.appendChild(x)}
+  b.onclick=async()=>{vib();try{if(edit){apps=await api('/api/apps/'+i,'DELETE');renderApps()}else{await api('/api/apps/'+i+'/launch','POST');toast(a.name+' ochilmoqda')}}catch(e){}};box.appendChild(b)});
+ const p=document.createElement('button');p.className='tile add';p.innerHTML='<span>+</span><em>Qo\'shish</em>';p.onclick=openAdd;box.appendChild(p)}
+async function loadApps(){try{apps=await api('/api/apps');renderApps()}catch(e){}}
+let inst=[];
+async function openAdd(){$('#add').classList.add('show');if(!inst.length){try{inst=await api('/api/installed')}catch(e){}}showInst()}
+function showInst(){const q=$('#q').value.toLowerCase(),box=$('#inst');box.innerHTML='';
+ inst.filter(x=>x.name.toLowerCase().includes(q)).slice(0,40).forEach(x=>{const b=document.createElement('button');b.className='li';b.textContent=x.name;
+  b.onclick=async()=>{apps=await api('/api/apps','POST',{name:x.name,target:x.target});renderApps();closeOv('add');toast(x.name+" qo'shildi")};box.appendChild(b)})}
+$('#q').oninput=showInst;
+$('#mg').onclick=async()=>{const n=$('#mn').value.trim(),t=$('#mt').value.trim();if(!n||!t)return toast('Nomi va yo\'lni yozing');
+ apps=await api('/api/apps','POST',{name:n,target:t});renderApps();closeOv('add');$('#mn').value=$('#mt').value=''};
+function start(){if(started){loadVol();loadApps();return}started=true;poll();loadVol();loadApps()}
+if(IS_APP&&!PAIR)openSetup();else start();
+</script></body></html>
